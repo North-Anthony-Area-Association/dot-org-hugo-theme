@@ -38,6 +38,10 @@ table {
     width: 100%;
     max-width: 100%;
     overflow-x: auto;
+    &:focus-visible {
+        outline: 3px solid var(--link-color);
+        outline-offset: 2px;
+    }
     thead th:first-child,
     tbody td:first-child {
         min-width: 160px;

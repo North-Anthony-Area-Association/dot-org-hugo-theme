@@ -1,27 +1,46 @@
 const accordions = document.querySelectorAll(".accordion");
 const stickyHeader = document.body?.dataset.stickyHeader === "true";
 
+const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 const openAccordion = (accordion) => {
     const title = accordion.querySelector(".accordion__title");
     const content = accordion.querySelector(".accordion__content");
+    if (!content) return;
+
     accordion.classList.add("accordion__active");
     title?.setAttribute("aria-expanded", "true");
     content.hidden = false;
+
+    if (prefersReducedMotion()) {
+        content.style.maxHeight = "none";
+        return;
+    }
+
     content.style.maxHeight = content.scrollHeight + "px";
+    window.setTimeout(() => {
+        // Release fixed pixel height once expanded so text zoom/reflow never clips content.
+        if (accordion.classList.contains("accordion__active")) {
+            content.style.maxHeight = "none";
+        }
+    }, 260);
 };
 
 const closeAccordion = (accordion) => {
     const title = accordion.querySelector(".accordion__title");
     const content = accordion.querySelector(".accordion__content");
+    if (!content) return;
+
     accordion.classList.remove("accordion__active");
     title?.setAttribute("aria-expanded", "false");
     content.style.maxHeight = null;
     content.hidden = true;
 };
 
-// If sticky_header add not small screen size, offset of 80/100 based on device width.
+// If sticky_header and not small screen size, offset of 80/100 based on device width.
 const getScrollOffset = () => {
-    // Based on .header.stick media breakpoints.
+    // Based on .header.sticky media breakpoints.
     const isSmallCategory = window.innerWidth >= 515 && window.innerHeight <= 615;
 
     if (isSmallCategory) {
@@ -35,24 +54,24 @@ const getScrollOffset = () => {
 
 accordions.forEach((accordion) => {
     const title = accordion.querySelector(".accordion__title");
-    const content = accordion.querySelector(".accordion__content");
+    if (!title) return;
 
-    title.onclick = () => {
-        if (content.style.maxHeight) {
+    title.addEventListener("click", () => {
+        if (accordion.classList.contains("accordion__active")) {
             closeAccordion(accordion);
         } else {
-            accordions.forEach((accordion) => closeAccordion(accordion));
+            accordions.forEach((item) => closeAccordion(item));
             openAccordion(accordion);
 
-            // Use setTimeout to wait a moment before scrolling into view.
-            setTimeout(() => {
+            const scrollDelay = prefersReducedMotion() ? 0 : 250;
+            window.setTimeout(() => {
                 const offset = getScrollOffset();
                 const elementTop = accordion.getBoundingClientRect().top;
                 window.scrollBy({
                     top: elementTop - offset,
-                    behavior: 'smooth'
+                    behavior: prefersReducedMotion() ? "auto" : "smooth",
                 });
-            }, 250);
+            }, scrollDelay);
         }
-    };
+    });
 });

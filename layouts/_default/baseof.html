@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="{{ .Language.Lang }}">
     {{- partial "head.html" . -}}
-    <body class="{{ urlize .Type }} page-{{ .Kind }}">
+    <body class="{{ urlize .Type }} page-{{ .Kind }}" data-sticky-header="{{ if .Site.Params.sticky_header }}true{{ else }}false{{ end }}">
         {{- partial "accessibility.html" . -}}
         {{- partial "header.html" . -}}
         
-        <section id="content" class="container wrap" {{ if .IsPage }}data-pagefind-body{{ end }}>
+        <main id="content" class="container wrap" tabindex="-1" {{ if .IsPage }}data-pagefind-body{{ end }}>
             {{ if ne .Params.showHeader false }}
                 <header>
                     {{ if and (eq .Kind "page") (ne .Section "") }}
@@ -25,7 +25,7 @@
             {{ else }}
             </article>
             {{ end }}
-        </section>
+        </main>
         {{- partial "footer.html" . -}}
     </body>
 </html>

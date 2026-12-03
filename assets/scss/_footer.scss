@@ -43,8 +43,12 @@
 				text-decoration: none;
 			}
 			.top-menu-item {
+				font-family: var(--rounded-font-family);
 				font-size: 15px;
 				font-weight: 800;
+				line-height: 1.4;
+				text-transform: none;
+				color: var(--footer-link-color);
 				margin-top: 0;
 				margin-bottom: 20px;
 			}

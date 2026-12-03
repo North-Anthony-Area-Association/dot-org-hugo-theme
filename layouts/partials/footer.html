@@ -3,7 +3,7 @@
 
         <div class="footer__menu-cta-wrapper">
 
-            <div class="footer__menu">
+            <nav class="footer__menu" aria-label="{{ i18n "footer_navigation" | default "Footer" }}">
                 {{/* Store menu items without children in a Scratch */}}
                 {{ $.Scratch.Set "noChildrenItems" slice }}
 
@@ -21,7 +21,7 @@
                 {{ range . }}
                 {{ if .HasChildren }}
                 <div class="column">
-                    <p class="top-menu-item">{{ .Name }}</p>
+                    <h2 class="top-menu-item">{{ .Name }}</h2>
                     <ul>
                         {{ range .Children }}
                         <li class="menu-item">
@@ -32,11 +32,13 @@
                 </div>
                 {{ end }}
                 {{ end }}
-                {{/* Render all items without children inside a single column div */}}
+                {{/* Render all items without children inside a single column div if any exist */}}
+                {{ $noChildrenItems := $.Scratch.Get "noChildrenItems" }}
+                {{ if gt (len $noChildrenItems) 0 }}
                 <div class="column no-children-links">
-                    <p class="top-menu-item">&nbsp;</p>
+                    <h2 class="top-menu-item screen-reader-text">{{ i18n "other_links" | default "Other links" }}</h2>
                     <ul>
-                        {{ range $.Scratch.Get "noChildrenItems" }}
+                        {{ range $noChildrenItems }}
                         <li class="menu-item">
                             <a href="{{ .URL | relLangURL }}" class="menu-link">{{ .Name }}</a>
                         </li>
@@ -44,7 +46,8 @@
                     </ul>
                 </div>
                 {{ end }}
-            </div>
+                {{ end }}
+            </nav>
 
             {{ with .Site.Params.footer_cta }}
             {{ if and .text .link }}
@@ -57,7 +60,7 @@
 
         <div class="footer__logo-social-wrapper">
             {{ with .Site.Params.logo_on_black }}
-            <a class="logo-link" href="{{ "/" | absLangURL }}" aria-label="North Anthony Area Association home">
+            <a class="logo-link" href="{{ "/" | absLangURL }}" aria-label="{{ $.Site.Params.logo_aria_label | default (printf "%s home" $.Site.Title) }}">
                 <img loading="lazy" class="logo" width="150" height="40" src="{{ . | absURL }}" alt=""></a>
             {{ end }}
 

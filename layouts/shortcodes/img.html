@@ -4,45 +4,30 @@
 {{ $caption := .Get "caption" }}
 {{ $loading := .Get "loading" | default "lazy" }}
 
-{{/* Extract the file name from the path */}}
+{{/* Extract the file name from the path for fallback alt text when alt param is omitted */}}
 {{ $filenameWithExt := path.Base $src }}
-
-{{/* Remove the file extension */}}
 {{ $filename := strings.TrimSuffix (path.Ext $filenameWithExt) $filenameWithExt }}
-
-{{/* Convert hyphens and underscores to spaces */}}
 {{ $name := $filename | replaceRE "[-_]" " " }}
-
-{{/* Optionally capitalize the first letter (if desired) */}}
 {{ $nameCapitalized := humanize $name }}
 
-{{/* Check for alt, and default to $nameCapitalized if not provided */}}
-{{ $altVal := .Get "alt" }}
-{{ $safeAltVal := $altVal | safeHTMLAttr }}
-
-{{ $alt := "" }} {{/* Declare the variable first */}}
-
-{{ if $safeAltVal }}
-    {{ $alt = $safeAltVal }}
-{{ else }}
-    {{ $alt = $nameCapitalized | safeHTMLAttr }}
+{{/* Preserve explicit alt="" for decorative images; only fall back if alt param was omitted */}}
+{{ $alt := $nameCapitalized }}
+{{ if isset .Params "alt" }}
+    {{ $alt = .Get "alt" }}
 {{ end }}
 
 {{ if $src }}
-
-{{ if $caption}}
+{{ if $caption }}
   <figure>
-  {{ end }}
+{{ end }}
   <img
     src="{{ $src }}"
-    width="{{ $width }}"
-    height="{{ $height }}"
-    alt="{{ $alt | safeHTMLAttr }}"
-    loading="{{ $loading }}"
-    >
-  {{ if $caption}}
+    {{- if $width }} width="{{ $width }}"{{ end }}
+    {{- if $height }} height="{{ $height }}"{{ end }}
+    alt="{{ $alt }}"
+    loading="{{ $loading }}">
+{{ if $caption }}
     <figcaption>{{ $caption | markdownify }}</figcaption>
   </figure>
 {{ end }}
-
 {{ end }}

@@ -9,7 +9,6 @@
 
 .accordion {
     width: 100%;
-    overflow: hidden;
     border-bottom: 1px solid var(--gray-600);
 
     &__title {
@@ -61,6 +60,10 @@
         transition: all 0.25s ease-out;
         opacity: 0;
 
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+
         > * {
             max-width: var(--content-width);
         }
@@ -73,9 +76,15 @@
     .cross {
         flex-grow: 0;
         flex-shrink: 0;
+        .color {
+            fill: var(--link-color);
+        }
         .vertical {
             opacity: 1;
             transition: opacity 0.3s ease;
+            @media (prefers-reduced-motion: reduce) {
+                transition: none;
+            }
         }
     }
 

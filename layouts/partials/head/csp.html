@@ -1,3 +1,4 @@
 {{ if eq hugo.Environment "production" }}
-<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  {{- $csp := .Site.Params.csp | default "upgrade-insecure-requests" -}}
+  <meta http-equiv="Content-Security-Policy" content="{{ $csp }}" />
 {{ end }}

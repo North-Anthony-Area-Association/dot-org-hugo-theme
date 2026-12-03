@@ -19,18 +19,18 @@
         background-color: var(--primary-800);
     }
     &.secondary {
-        background-color: var(--primary-400);
+        background-color: var(--primary-500);
         &:hover,
         &:active {
             color: var(--white);
-            background-color: var(--primary-500);
+            background-color: #3b6605;
         }
     }
     &.tertiary {
-        background-color: var(--primary-400);
+        background-color: var(--primary-500);
         &:hover {
             color: var(--white);
-            background-color: var(--primary-500);
+            background-color: #3b6605;
         }
         &:active {
             color: var(--black);

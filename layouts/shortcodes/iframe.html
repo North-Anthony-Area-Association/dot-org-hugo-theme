@@ -1,15 +1,17 @@
 {{ $loading := .Get "loading" | default "lazy" }}
 {{ $title := .Get "title" | default "Embedded content" }}
+{{ $referrerpolicy := .Get "referrerpolicy" | default "strict-origin-when-cross-origin" }}
+{{ $sandbox := .Get "sandbox" }}
 
 <div class="responsive-iframe-wrapper">
-    <iframe 
-    src="{{ .Get "src" }}" 
-    width="{{ with .Get "width" }}{{ . }}{{ else }}100%{{ end }}" 
-    height="{{ with .Get "height" }}{{ . }}{{ else }}600px{{ end }}" 
+    <iframe
+    src="{{ .Get "src" }}"
+    width="{{ with .Get "width" }}{{ . }}{{ else }}100%{{ end }}"
+    height="{{ with .Get "height" }}{{ . }}{{ else }}600px{{ end }}"
     title="{{ $title }}"
-    frameborder="0" 
+    referrerpolicy="{{ $referrerpolicy }}"
+    {{ with $sandbox }}sandbox="{{ . }}"{{ end }}
     allowfullscreen
-    loading="{{ $loading }}"
-    >
+    loading="{{ $loading }}">
     </iframe>
 </div>
